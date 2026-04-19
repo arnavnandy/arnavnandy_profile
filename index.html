@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arnav Nandy · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1714;
+    --ink-muted: #5A5550;
+    --ink-faint: #9A9590;
+    --accent: #C4561A;
+    --accent-light: #F0E4D8;
+    --teal: #1A6B5A;
+    --teal-light: #D8EDE9;
+    --border: rgba(26,23,20,0.12);
+    --border-strong: rgba(26,23,20,0.22);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-name { font-family: 'DM Serif Display', serif; font-size: 18px; letter-spacing: -0.01em; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-size: 13px; color: var(--ink-muted); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 56px;
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 80px 60px 80px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block; width: 32px; height: 1px; background: var(--accent);
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(48px, 5vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    font-size: 16px; color: var(--ink-muted); line-height: 1.7;
+    max-width: 420px; margin-bottom: 36px; font-weight: 300;
+  }
+  .hero-cta {
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-block; padding: 12px 28px;
+    background: var(--ink); color: var(--cream);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-outline {
+    display: inline-block; padding: 12px 28px;
+    border: 1px solid var(--border-strong); color: var(--ink);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; border-radius: 2px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { background: var(--accent-light); border-color: var(--accent); }
+  .hero-right {
+    background: var(--ink);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-right::before {
+    content: 'AN';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'DM Serif Display', serif;
+    font-size: 280px; line-height: 1;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none; user-select: none;
+    letter-spacing: -0.05em;
+  }
+  .metrics-panel {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative; z-index: 1;
+  }
+  .metric-box {
+    padding: 28px 24px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .metric-box .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px; color: #fff; line-height: 1; margin-bottom: 6px;
+  }
+  .metric-box .num span { color: var(--accent); }
+  .metric-box .lbl { font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; line-height: 1.4; }
+  .hero-tagline {
+    position: absolute; top: 40px; right: 60px;
+    font-size: 11px; color: rgba(255,255,255,0.3);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 80px; }
+  section:nth-child(even) { background: #EDE8DF; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 20px; margin-bottom: 60px;
+  }
+  .section-num {
+    font-family: 'DM Serif Display', serif; font-style: italic;
+    font-size: 13px; color: var(--accent);
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px; letter-spacing: -0.02em; line-height: 1.1;
+  }
+  .section-line {
+    flex: 1; height: 0.5px; background: var(--border-strong); margin-left: 20px; margin-bottom: 6px;
+  }
+
+  /* PROJECTS */
+  .projects-grid { display: flex; flex-direction: column; gap: 2px; }
+  .project {
+    background: var(--cream);
+    border: 0.5px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  section:nth-child(even) .project { background: #EDE8DF; }
+  .project:hover { border-color: var(--border-strong); }
+  .project-header {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: start;
+    padding: 28px 32px;
+    cursor: pointer; gap: 24px;
+  }
+  .proj-index {
+    font-family: 'DM Serif Display', serif; font-style: italic;
+    font-size: 32px; color: var(--border-strong); line-height: 1;
+    padding-top: 4px;
+  }
+  .proj-info {}
+  .proj-name { font-size: 18px; font-weight: 500; margin-bottom: 4px; letter-spacing: -0.01em; }
+  .proj-meta { font-size: 12px; color: var(--ink-muted); }
+  .proj-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .proj-badge {
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 2px; font-weight: 500;
+  }
+  .badge-ai { background: var(--teal-light); color: var(--teal); }
+  .badge-pm { background: var(--accent-light); color: var(--accent); }
+  .badge-ops { background: #E8E0D4; color: var(--ink-muted); }
+  .badge-ba { background: #DDE8F0; color: #1A4B6B; }
+  .proj-toggle {
+    width: 28px; height: 28px;
+    border: 0.5px solid var(--border-strong);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--ink-muted); transition: all 0.2s;
+    flex-shrink: 0; margin-top: 4px;
+  }
+  .project.open .proj-toggle { background: var(--ink); color: var(--cream); transform: rotate(45deg); }
+  .proj-body {
+    display: none;
+    padding: 0 32px 32px 136px;
+    border-top: 0.5px solid var(--border);
+  }
+  .project.open .proj-body { display: block; }
+  .proj-summary { font-size: 14px; color: var(--ink-muted); margin-bottom: 20px; line-height: 1.7; font-weight: 300; }
+  .proj-highlights { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .proj-highlights li {
+    font-size: 13px; color: var(--ink); padding-left: 16px; position: relative; line-height: 1.6;
+  }
+  .proj-highlights li::before {
+    content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 2px;
+  }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .proj-tag {
+    font-size: 11px; padding: 3px 10px;
+    border: 0.5px solid var(--border-strong);
+    color: var(--ink-muted); border-radius: 2px;
+  }
+
+  /* SKILLS */
+  .skills-layout { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+  .skill-block {
+    padding: 40px;
+    border: 0.5px solid var(--border);
+    background: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .skill-block::after {
+    content: attr(data-icon);
+    position: absolute; bottom: -10px; right: 20px;
+    font-size: 80px; line-height: 1;
+    opacity: 0.06; pointer-events: none; user-select: none;
+  }
+  .skill-block-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px; margin-bottom: 20px; letter-spacing: -0.01em;
+  }
+  .skill-items { display: flex; flex-direction: column; gap: 10px; }
+  .skill-item { display: flex; justify-content: space-between; align-items: center; }
+  .skill-name { font-size: 13px; color: var(--ink-muted); }
+  .skill-bar { width: 120px; height: 2px; background: var(--border); border-radius: 1px; overflow: hidden; }
+  .skill-fill { height: 100%; background: var(--accent); border-radius: 1px; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 1px; background: var(--border-strong);
+  }
+  .tl-item {
+    position: relative; margin-bottom: 48px;
+  }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute; left: -46px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--cream); border: 2px solid var(--border-strong);
+    transition: border-color 0.2s;
+  }
+  .tl-item:hover .tl-dot { border-color: var(--accent); }
+  .tl-year {
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 6px;
+  }
+  .tl-role { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 3px; }
+  .tl-company { font-size: 13px; color: var(--ink-muted); margin-bottom: 8px; }
+  .tl-note { font-size: 13px; color: var(--ink-muted); font-weight: 300; line-height: 1.6; }
+
+  /* CERTIFICATIONS */
+  .certs-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .cert-card {
+    flex: 1; min-width: 220px;
+    padding: 28px 24px;
+    border: 0.5px solid var(--border-strong);
+    background: var(--ink); color: #fff;
+    border-radius: 2px;
+  }
+  .cert-icon { font-size: 28px; margin-bottom: 16px; }
+  .cert-name { font-size: 16px; font-weight: 500; margin-bottom: 4px; line-height: 1.3; }
+  .cert-org { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--ink) !important;
+    color: #fff;
+  }
+  .contact-section .section-title { color: #fff; }
+  .contact-section .section-line { background: rgba(255,255,255,0.15); }
+  .contact-section .section-num { color: rgba(255,255,255,0.4); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .contact-tagline {
+    font-family: 'DM Serif Display', serif; font-style: italic;
+    font-size: 28px; line-height: 1.3; color: rgba(255,255,255,0.7);
+    margin-bottom: 32px;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 16px;
+    text-decoration: none; color: #fff;
+    padding: 16px 20px; border: 0.5px solid rgba(255,255,255,0.12);
+    transition: border-color 0.2s, background 0.2s;
+    border-radius: 2px;
+  }
+  .contact-link:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.05); }
+  .contact-link-icon { font-size: 18px; opacity: 0.6; width: 24px; text-align: center; }
+  .contact-link-label { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 1px; letter-spacing: 0.04em; }
+  .contact-link-val { font-size: 14px; font-weight: 400; }
+  .hobbies { margin-top: 48px; }
+  .hobbies-title { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+  .hobbies-list { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hobby-pill { font-size: 12px; padding: 6px 16px; border: 0.5px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.6); border-radius: 20px; }
+
+  /* FOOTER */
+  footer {
+    background: #111;
+    padding: 20px 80px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-size: 11px; color: rgba(255,255,255,0.25); letter-spacing: 0.04em; }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 24px 48px; }
+    .hero-right { min-height: 320px; padding: 40px 24px; }
+    .hero-right::before { font-size: 160px; }
+    section { padding: 60px 24px; }
+    .project-header { grid-template-columns: 50px 1fr auto; gap: 12px; }
+    .proj-body { padding: 0 20px 24px 62px; }
+    .skills-layout { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    footer { padding: 16px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Arnav Nandy</div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#timeline">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Portfolio · 2025</div>
+    <h1 class="hero-name">Energy, AI<br>& <em>Program</em><br>Leadership</h1>
+    <p class="hero-desc">Associate Director with 15+ years driving digital transformation across Energy & Utilities, AI implementation, and complex program management — from smart meters to large-scale AI platforms.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="mailto:arnav.nandy@outlook.com" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-tagline">Energy · AI · Utilities</div>
+    <div class="metrics-panel">
+      <div class="metric-box">
+        <div class="num">38<span>+</span></div>
+        <div class="lbl">AI/ML use cases<br>delivered</div>
+      </div>
+      <div class="metric-box">
+        <div class="num">$18<span>M</span></div>
+        <div class="lbl">Revenue platform<br>governed</div>
+      </div>
+      <div class="metric-box">
+        <div class="num">14<span>M</span></div>
+        <div class="lbl">Smart meters<br>in scope</div>
+      </div>
+      <div class="metric-box">
+        <div class="num">15<span>+</span></div>
+        <div class="lbl">Years of domain<br>expertise</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="proj-index">01</div>
+        <div class="proj-info">
+          <div class="proj-name">Impresa Insights AI Platform</div>
+          <div class="proj-meta">Abjayon Consultancy · Middle East · Sep 2024 – Present</div>
+        </div>
+        <div class="proj-right">
+          <span class="proj-badge badge-ai">AI / ML</span>
+          <div class="proj-toggle">+</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-summary">Program manager for a large-scale AI product rollout serving one of the largest electric utilities in the Middle East, covering ~14 million smart meters across the Kingdom of Saudi Arabia.</p>
+        <ul class="proj-highlights">
+          <li>Delivered 38 AI/ML use cases across customer experience, meter analytics, outage prediction and asset management</li>
+          <li>Governed a ~$18M revenue platform covering AI use cases and data operations across KSA</li>
+          <li>17 use cases delivered since Dec 2024; recognized for exemplary contribution in 2025</li>
+          <li>Led diverse, multi-disciplinary teams across engineering, product and operations</li>
+          <li>Executed proactive risk identification, response strategy formulation and monitoring</li>
+          <li>Led 7 RFP responses for AI/ML implementation in Middle East and South Africa</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="proj-tag">AI Program Management</span>
+          <span class="proj-tag">Customer Experience</span>
+          <span class="proj-tag">Meter Analytics</span>
+          <span class="proj-tag">Outage Prediction</span>
+          <span class="proj-tag">Asset Management</span>
+          <span class="proj-tag">KSA Rollout</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="proj-index">02</div>
+        <div class="proj-info">
+          <div class="proj-name">Oracle C2M / CCS Smart Meter Implementation</div>
+          <div class="proj-meta">Abjayon Consultancy · Saudi Arabia · Apr 2022 – Sep 2024</div>
+        </div>
+        <div class="proj-right">
+          <span class="proj-badge badge-pm">Program Mgmt</span>
+          <div class="proj-toggle">+</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-summary">Led the complex Oracle CC&B and MDM merge and upgrade to Oracle C2M 2.9 for Saudi Arabia's largest water utility, managing ~2.3 million smart meters within a strict $2.2M budget.</p>
+        <ul class="proj-highlights">
+          <li>Merged legacy Oracle CC&B 2.5 and MDM 2.3, upgraded to Oracle C2M 2.9 for 2.3M smart meters</li>
+          <li>Delivered end-to-end Meter-to-Billing business transformation for the Saudi Water utility</li>
+          <li>Managed the full project within a strict $2.2M envelope including implementation and support</li>
+          <li>Mitigated change management risks through extensive training and multi-regional UAT support</li>
+          <li>Drove cross-functional collaboration across global stakeholders for unified delivery</li>
+          <li>Led 11 RFP responses for Oracle C2M and MDM in US, Europe and Middle East</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="proj-tag">Oracle C2M</span>
+          <span class="proj-tag">Smart Grid</span>
+          <span class="proj-tag">MDM</span>
+          <span class="proj-tag">Change Management</span>
+          <span class="proj-tag">UAT</span>
+          <span class="proj-tag">Water Utility</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="proj-index">03</div>
+        <div class="proj-info">
+          <div class="proj-name">Retail Operations & CRM Rollout</div>
+          <div class="proj-meta">Indian Oil Corporation · Bangalore North · Apr 2021 – Apr 2022</div>
+        </div>
+        <div class="proj-right">
+          <span class="proj-badge badge-ops">Operations</span>
+          <div class="proj-toggle">+</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-summary">Territory-in-charge for Oil & Gas product sales across Bangalore North, overseeing 7 retail outlet commissionings and rolling out the ePIC SDMS CRM platform. Responsible for ~₹28.5M monthly revenue.</p>
+        <ul class="proj-highlights">
+          <li>Owned licensing to full operationalization of 7 retail outlets including supply chain linking</li>
+          <li>Implemented and rolled out ePIC SDMS CRM & billing solution across all territory outlets</li>
+          <li>Responsible for average monthly revenue generation of ~₹28.5 million</li>
+          <li>Utilized Vishleshan data analytics portal for MIS creation for Karnataka state office reviews</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="proj-tag">CRM Implementation</span>
+          <span class="proj-tag">Retail Outlet Commissioning</span>
+          <span class="proj-tag">Supply Chain</span>
+          <span class="proj-tag">Siebel</span>
+          <span class="proj-tag">Revenue Management</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="proj-index">04</div>
+        <div class="proj-info">
+          <div class="proj-name">LPG Plant Automation & Efficiency</div>
+          <div class="proj-meta">Indian Oil Corporation · Devanagonthi, Bangalore · Jul 2020 – Apr 2021</div>
+        </div>
+        <div class="proj-right">
+          <span class="proj-badge badge-ops">Operations</span>
+          <div class="proj-toggle">+</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-summary">Led automation of TT queuing and billing at a high-volume LPG bottling plant, achieving the highest single-shift bottling record in the plant's history at 310 MT.</p>
+        <ul class="proj-highlights">
+          <li>Implemented TT queuing and billing automation, increasing plant efficiency and bottling capacity</li>
+          <li>Initiated CAPS & COPS automation for faster issue identification in the carousel</li>
+          <li>Managed day-to-day operations including preventive maintenance and manpower allocation</li>
+          <li>Achieved highest bottling shift in Devanagonthi BP history — 310 MT</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="proj-tag">Plant Operations</span>
+          <span class="proj-tag">Process Automation</span>
+          <span class="proj-tag">Asset Management</span>
+          <span class="proj-tag">KPI Monitoring</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="proj-index">05</div>
+        <div class="proj-info">
+          <div class="proj-name">LPG Sales & ePIC SDMS State Rollout — Kerala</div>
+          <div class="proj-meta">Indian Oil Corporation · Kerala · Jul 2016 – Jul 2020</div>
+        </div>
+        <div class="proj-right">
+          <span class="proj-badge badge-pm">Program Mgmt</span>
+          <div class="proj-toggle">+</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-summary">Managed 71 LPG agencies across 3 Kerala districts, led the state-wide ePIC SDMS implementation as the sole UAT executor from the state, and pioneered marketing initiatives later replicated nationally.</p>
+        <ul class="proj-highlights">
+          <li>Managed sales operations and cashflow for 71 LPG agencies and 4 bulk B2B consumers</li>
+          <li>Only UAT executor from Kerala for ePIC SDMS; led training of all dealers in the state</li>
+          <li>Harnessed SAP-SD for analytical dashboard creation and data-driven decision making</li>
+          <li>Marketing initiatives for 425Kg cylinders and Nanocut were later replicated across India</li>
+          <li>Awarded Best Field Officer 2019 and 6 achievement categories by Indian Oil in 2020</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="proj-tag">ePIC SDMS</span>
+          <span class="proj-tag">UAT</span>
+          <span class="proj-tag">Dealer Training</span>
+          <span class="proj-tag">SAP-SD</span>
+          <span class="proj-tag">B2B Sales</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Skills & Expertise</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-layout">
+    <div class="skill-block fade-in" data-icon="⚙">
+      <div class="skill-block-title">Program & Project Management</div>
+      <div class="skill-items">
+        <div class="skill-item"><span class="skill-name">PMP / PMBOK Framework</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Agile Methodologies</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Stakeholder Management</span><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Risk Mitigation</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Budget & Resource Planning</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-block fade-in" data-icon="◈">
+      <div class="skill-block-title">AI & Digital Transformation</div>
+      <div class="skill-items">
+        <div class="skill-item"><span class="skill-name">AI/ML Use Case Delivery</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Oracle C2M / MDM</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Smart Metering & Grid</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Data Analytics & MIS</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Microsoft Copilot / AI Tools</span><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-block fade-in" data-icon="◎">
+      <div class="skill-block-title">Domain Expertise</div>
+      <div class="skill-items">
+        <div class="skill-item"><span class="skill-name">Electric & Water Utilities</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Oil & Gas Marketing</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">LPG Operations</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Supply Chain Management</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">SAP-SD</span><div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-block fade-in" data-icon="◇">
+      <div class="skill-block-title">Business Development</div>
+      <div class="skill-items">
+        <div class="skill-item"><span class="skill-name">Pre-Sales & RFP Responses</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Change Management</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">CRM Implementation</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Cross-functional Leadership</span><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Training & UAT</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 60px;">
+    <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 20px;">Certifications</div>
+    <div class="certs-row">
+      <div class="cert-card">
+        <div class="cert-icon">◈</div>
+        <div class="cert-name">Project Management Professional (PMP)</div>
+        <div class="cert-org">Project Management Institute · 2026</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">◎</div>
+        <div class="cert-name">Field Services Suite Specialist</div>
+        <div class="cert-org">Kloudgin · 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Career Timeline</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item fade-in">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Apr 2022 – Present</div>
+      <div class="tl-role">Associate Practice Director, Utilities Consulting</div>
+      <div class="tl-company">Abjayon Consultancy · Bangalore</div>
+      <div class="tl-note">Leading AI platform programs and Oracle C2M implementations for major utilities across the Middle East. Governing $18M+ revenue platforms and multi-disciplinary global teams.</div>
+    </div>
+    <div class="tl-item fade-in">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Jul 2016 – Apr 2022</div>
+      <div class="tl-role">Assistant Manager, Marketing Division</div>
+      <div class="tl-company">Indian Oil Corporation · Karnataka & Kerala</div>
+      <div class="tl-note">Progressed from Field Officer to Territory In-Charge and Plant Operations Manager across LPG, Retail and Industrial segments. Multiple national awards including Best Field Officer 2019.</div>
+    </div>
+    <div class="tl-item fade-in">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Jun 2014 – Jun 2016</div>
+      <div class="tl-role">BA & Tech Team Lead, Supply Chain Practice</div>
+      <div class="tl-company">Accenture</div>
+      <div class="tl-note">Led a team of Business Analysts on SAP Supply Network Collaboration projects for global FMCG clients. Authored FSD, use cases, test cases and training material.</div>
+    </div>
+    <div class="tl-item fade-in">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Jun 2012 – Mar 2014</div>
+      <div class="tl-role">PGDM (MBA)</div>
+      <div class="tl-company">Xavier Institute of Management (XIMB)</div>
+      <div class="tl-note">Specialization in Business Management with major electives in Systems, Marketing and Operations Management.</div>
+    </div>
+    <div class="tl-item fade-in">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Nov 2009 – Feb 2013</div>
+      <div class="tl-role">Senior System Engineer, Energy & Utilities</div>
+      <div class="tl-company">Infosys</div>
+      <div class="tl-note">.NET developer (VB.NET, C#, PL/SQL) building windows-based applications for Energy Utilities clients in California.</div>
+    </div>
+    <div class="tl-item fade-in">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2005 – 2009</div>
+      <div class="tl-role">B.Tech, Electronics & Telecommunication Engineering</div>
+      <div class="tl-company">Veer Surendra Sai University of Technology (VSSUT)</div>
+      <div class="tl-note">Class Representative and Assistant Cultural Secretary. Foundation in systems thinking and engineering.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section" style="background: var(--ink) !important;">
+  <div class="section-header">
+    <span class="section-num" style="color:rgba(255,255,255,0.3)">04</span>
+    <h2 class="section-title" style="color:#fff;">Get in Touch</h2>
+    <div class="section-line" style="background:rgba(255,255,255,0.12)"></div>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-tagline">"Motivated by meaningful work, dedicated to bridging vision and execution."</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:arnav.nandy@outlook.com">
+          <div class="contact-link-icon">✉</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">arnav.nandy@outlook.com</div>
+          </div>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/arnavnandy" target="_blank">
+          <div class="contact-link-icon">in</div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-val">linkedin.com/in/arnavnandy</div>
+          </div>
+        </a>
+        <a class="contact-link" href="tel:+918886047470">
+          <div class="contact-link-icon">☏</div>
+          <div>
+            <div class="contact-link-label">Mobile</div>
+            <div class="contact-link-val">+91 88860 47470</div>
+          </div>
+        </a>
+        <div class="contact-link" style="cursor:default;">
+          <div class="contact-link-icon">◎</div>
+          <div>
+            <div class="contact-link-label">Location</div>
+            <div class="contact-link-val">Bangalore, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:20px;">Languages</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;">
+        <span class="hobby-pill">English</span>
+        <span class="hobby-pill">Hindi</span>
+        <span class="hobby-pill">Bengali</span>
+        <span class="hobby-pill">Odia</span>
+      </div>
+      <div class="hobbies">
+        <div class="hobbies-title">Outside work</div>
+        <div class="hobbies-list">
+          <span class="hobby-pill">Tennis</span>
+          <span class="hobby-pill">Badminton</span>
+          <span class="hobby-pill">Photography</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Arnav Nandy · Portfolio 2025</p>
+  <p>Energy & Utilities · AI · Program Management</p>
+</footer>
+
+<script>
+function toggleProject(el) {
+  el.classList.toggle('open');
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
